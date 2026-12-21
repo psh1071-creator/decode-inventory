@@ -56,3 +56,17 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+/* 2026-12-21: 실측 가이드 그림이 들어간 Size & Fit 칸은 높이 제한(22vh 스크롤) 해제 */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '#accordion .accordion-content.dhm-sizeguide{max-height:none !important;overflow-y:visible !important;}';
+  (document.head || document.documentElement).appendChild(st);
+  function mark() {
+    var imgs = document.querySelectorAll('#accordion img[src*="size_guide_"]');
+    for (var i = 0; i < imgs.length; i++) {
+      var c = imgs[i].closest('.accordion-content');
+      if (c) c.classList.add('dhm-sizeguide');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+})();
